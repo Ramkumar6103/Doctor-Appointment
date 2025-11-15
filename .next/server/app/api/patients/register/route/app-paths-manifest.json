@@ -1,0 +1,3 @@
+{
+  "/api/patients/register/route": "app/api/patients/register/route.js"
+}
