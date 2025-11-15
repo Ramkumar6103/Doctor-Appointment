@@ -1,6 +1,6 @@
 import { db } from "@/lib/db";
 import { appointments, patients, doctors } from "@/drizzle/schema";
-import { eq, desc, and, gte, lte } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 
 // GET - Fetch all appointments with optional filters

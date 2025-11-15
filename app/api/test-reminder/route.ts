@@ -4,7 +4,7 @@ import { appointments, patients, doctors } from "@/drizzle/schema";
 import { eq, and } from "drizzle-orm";
 
 // Test endpoint to check appointments for tomorrow
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     // Get tomorrow's date
     const tomorrow = new Date();

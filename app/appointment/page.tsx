@@ -50,13 +50,13 @@ export default function AppointmentPage() {
         let nextAppointment = null;
         if (appointmentsRes.ok) {
           const appointmentsData = await appointmentsRes.json();
-          const patientAppointments = appointmentsData.filter((apt: any) => 
+          const patientAppointments = appointmentsData.filter((apt: { patientId: string; status: string; appointmentDate: string }) => 
             apt.patientId === patientId && 
             apt.status !== 'cancelled' &&
             new Date(apt.appointmentDate) >= new Date()
           );
           
-          patientAppointments.sort((a: any, b: any) => 
+          patientAppointments.sort((a: { appointmentDate: string }, b: { appointmentDate: string }) => 
             new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime()
           );
           

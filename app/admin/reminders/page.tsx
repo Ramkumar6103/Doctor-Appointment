@@ -117,7 +117,7 @@ export default function RemindersAdminPage() {
               className="flex items-center gap-2"
             >
               {loading ? <Loader className="w-4 h-4 animate-spin" /> : <Calendar className="w-4 h-4" />}
-              Check Tomorrow's Appointments
+              Check Tomorrow&apos;s Appointments
             </Button>
             
             <Button 
@@ -137,7 +137,7 @@ export default function RemindersAdminPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Calendar className="w-5 h-5" />
-                Tomorrow's Appointments ({testData.tomorrowDate})
+                Tomorrow&apos;s Appointments ({testData.tomorrowDate})
               </CardTitle>
             </CardHeader>
             <CardContent>

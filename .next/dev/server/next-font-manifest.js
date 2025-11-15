@@ -1,1 +1,0 @@
-self.__NEXT_FONT_MANIFEST="{\n  \"app\": {\n    \"[project]/app/patient/[id]/page\": [\n      \"static/media/caa3a2e1cccd8315-s.p.85307

@@ -8,7 +8,6 @@
       "source": "/:path+/",
       "destination": "/:path+",
       "internal": true,
-      "priority": true,
       "statusCode": 308,
       "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
     }
@@ -61,12 +60,6 @@
       "namedRegex": "^/(?:/)?$"
     },
     {
-      "page": "/_global-error",
-      "regex": "^/_global\\-error(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/_global\\-error(?:/)?$"
-    },
-    {
       "page": "/_not-found",
       "regex": "^/_not\\-found(?:/)?$",
       "routeKeys": {},
@@ -77,66 +70,6 @@
       "regex": "^/admin/reminders(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/reminders(?:/)?$"
-    },
-    {
-      "page": "/api/appointments",
-      "regex": "^/api/appointments(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/appointments(?:/)?$"
-    },
-    {
-      "page": "/api/auth/login",
-      "regex": "^/api/auth/login(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/auth/login(?:/)?$"
-    },
-    {
-      "page": "/api/auth/logout",
-      "regex": "^/api/auth/logout(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/auth/logout(?:/)?$"
-    },
-    {
-      "page": "/api/auth/me",
-      "regex": "^/api/auth/me(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/auth/me(?:/)?$"
-    },
-    {
-      "page": "/api/auth/register",
-      "regex": "^/api/auth/register(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/auth/register(?:/)?$"
-    },
-    {
-      "page": "/api/patients",
-      "regex": "^/api/patients(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/patients(?:/)?$"
-    },
-    {
-      "page": "/api/patients/count",
-      "regex": "^/api/patients/count(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/patients/count(?:/)?$"
-    },
-    {
-      "page": "/api/patients/register",
-      "regex": "^/api/patients/register(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/patients/register(?:/)?$"
-    },
-    {
-      "page": "/api/send-reminders",
-      "regex": "^/api/send\\-reminders(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/send\\-reminders(?:/)?$"
-    },
-    {
-      "page": "/api/test-reminder",
-      "regex": "^/api/test\\-reminder(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/api/test\\-reminder(?:/)?$"
     },
     {
       "page": "/appointment",
@@ -192,9 +125,7 @@
     "prefetchSuffix": ".prefetch.rsc",
     "prefetchSegmentHeader": "next-router-segment-prefetch",
     "prefetchSegmentSuffix": ".segment.rsc",
-    "prefetchSegmentDirSuffix": ".segments",
-    "clientParamParsing": false,
-    "dynamicRSCPrerender": false
+    "prefetchSegmentDirSuffix": ".segments"
   },
   "rewriteHeaders": {
     "pathHeader": "x-nextjs-rewritten-path",

@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { patients } from "@/drizzle/schema";
 import { count } from "drizzle-orm";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const [result] = await db
       .select({ value: count() })

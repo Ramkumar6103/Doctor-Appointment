@@ -3,31 +3,30 @@
   "middleware": {
     "/": {
       "files": [
-        "server/edge/chunks/edge-wrapper_0b0266f1.js",
-        "server/edge/chunks/[root-of-the-server]__db54bf8a._.js",
-        "server/edge/chunks/turbopack-edge-wrapper_5b67d8fb.js"
+        "server/edge-runtime-webpack.js",
+        "server/middleware.js"
       ],
       "name": "middleware",
       "page": "/",
       "matchers": [
         {
-          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!_next\\/static|_next\\/image|favicon.ico|public\\/).*))(\\\\.json)?[\\/#\\?]?$",
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!_next\\/static|_next\\/image|favicon.ico|public\\/).*))(\\.json)?[\\/#\\?]?$",
           "originalSource": "/((?!_next/static|_next/image|favicon.ico|public/).*)"
         }
       ],
       "wasm": [],
       "assets": [],
       "env": {
-        "__NEXT_BUILD_ID": "sPo6Tz34ajGhH2QrRqQqz",
+        "__NEXT_BUILD_ID": "eDG_pstu9LA7t-bFENrMw",
         "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "jKuMS5EaFG24tFKpHS0OaQHhBjX8mpyoO2lkRlt8dN0=",
         "__NEXT_PREVIEW_MODE_ID": "ea5db546f9243d2d93a9ac3697337299",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "1e6e371a8548d6bc7a9b972c7be1a552f7a7156aced358957bc797b479ea6835",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "c35c409e0bdbd7a8d1610fe90c7d4f111401f512f97397ebe17e9fbf2182cf61"
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "c35c409e0bdbd7a8d1610fe90c7d4f111401f512f97397ebe17e9fbf2182cf61",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "1e6e371a8548d6bc7a9b972c7be1a552f7a7156aced358957bc797b479ea6835"
       }
     }
   },
+  "functions": {},
   "sortedMiddleware": [
     "/"
-  ],
-  "functions": {}
+  ]
 }

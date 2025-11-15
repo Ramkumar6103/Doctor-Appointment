@@ -68,9 +68,9 @@ export async function POST(
     }
 
     // Verify JWT token
-    let decoded: any;
+    let decoded: { doctorId: number };
     try {
-      decoded = jwt.verify(token, process.env.JWT_SECRET || "your-secret-key");
+      decoded = jwt.verify(token, process.env.JWT_SECRET || "your-secret-key") as { doctorId: number };
     } catch (error) {
       return NextResponse.json(
         { error: "Invalid authentication token" },

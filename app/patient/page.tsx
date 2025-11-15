@@ -38,14 +38,14 @@ export default function PatientPage() {
         // Combine patients with their next appointments
         const patientsWithAppointments = patientsData.map((patient: Patient) => {
           // Find upcoming appointments for this patient
-          const patientAppointments = appointmentsData.filter((apt: any) => 
+          const patientAppointments = appointmentsData.filter((apt: { patientId: string; status: string; appointmentDate: string }) => 
             apt.patientId === patient.id && 
             apt.status !== 'cancelled' &&
             new Date(apt.appointmentDate) >= new Date()
           );
           
           // Sort by date and get the next appointment
-          patientAppointments.sort((a: any, b: any) => 
+          patientAppointments.sort((a: { appointmentDate: string }, b: { appointmentDate: string }) => 
             new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime()
           );
           
@@ -169,7 +169,7 @@ export default function PatientPage() {
           ) : (
             <div className="col-span-full text-center py-12">
               <p className="text-muted-foreground text-lg">
-                No patients found matching "{searchTerm}"
+                No patients found matching &quot;{searchTerm}&quot;
               </p>
             </div>
           )}
@@ -181,7 +181,7 @@ export default function PatientPage() {
           ) : (
             <div className="text-center py-12">
               <p className="text-muted-foreground text-lg">
-                No patients found matching "{searchTerm}"
+                No patients found matching &quot;{searchTerm}&quot;
               </p>
             </div>
           )}

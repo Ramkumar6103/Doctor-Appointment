@@ -140,7 +140,7 @@ export default function DashboardPage() {
             Dashboard
           </h1>
           <p className="text-muted-foreground mt-2">
-            Welcome back, Dr. {doctor?.name}! Here's your clinic overview.
+            Welcome back, Dr. {doctor?.name}! Here&apos;s your clinic overview.
           </p>
         </div>
 
@@ -177,7 +177,7 @@ export default function DashboardPage() {
             color="blue"
           />
           <StatCard
-            label="Today's Appointments"
+            label="Today&apos;s Appointments"
             value={stats.todaysAppointments}
             color="cyan"
           />
@@ -199,7 +199,7 @@ export default function DashboardPage() {
             <Card className="h-full">
               <CardHeader className="border-b pb-4">
                 <CardTitle className="text-primary font-bold">
-                  Today's Appointments
+                  Today&apos;s Appointments
                 </CardTitle>
                 <CardDescription>
                   {todayAppointments.length} appointments scheduled

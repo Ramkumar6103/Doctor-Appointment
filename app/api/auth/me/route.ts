@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     const decoded = jwt.verify(
       token,
       process.env.JWT_SECRET || "your-secret-key"
-    ) as any;
+    ) as { doctorId: number };
 
     // Get fresh doctor data
     const doctor = await db

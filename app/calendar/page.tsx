@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   Card,
   CardContent,
@@ -8,20 +8,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import FullCalendarView from "@/components/custom/full-calendar-view";
 import type { Patient } from "@/lib/types";
 
@@ -37,16 +29,11 @@ interface AppointmentDetail {
 }
 
 export default function CalendarPage() {
-  const [patients, setPatients] = useState<Patient[]>([]);
   const [appointments, setAppointments] = useState<AppointmentDetail[]>([]);
-  const [filteredAppointments, setFilteredAppointments] = useState<
-    AppointmentDetail[]
-  >([]);
   const [selectedAppointment, setSelectedAppointment] =
     useState<AppointmentDetail | null>(null);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [doctorFilter, setDoctorFilter] = useState<string>("all");
-  const [doctors, setDoctors] = useState<string[]>([]);
+  const [statusFilter] = useState<string>("all");
+  const [doctorFilter] = useState<string>("all");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -54,7 +41,6 @@ export default function CalendarPage() {
       try {
         const response = await fetch("/api/patients");
         const patientsData: Patient[] = await response.json();
-        setPatients(patientsData);
 
         // Extract all appointments
         const allAppointments: AppointmentDetail[] = [];
@@ -105,8 +91,6 @@ export default function CalendarPage() {
         });
 
         setAppointments(allAppointments);
-        setDoctors(Array.from(doctorSet).sort());
-        setFilteredAppointments(allAppointments);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -117,7 +101,7 @@ export default function CalendarPage() {
     fetchData();
   }, []);
 
-  useEffect(() => {
+  const filteredAppointments = useMemo(() => {
     let filtered = appointments;
 
     if (statusFilter !== "all") {
@@ -128,7 +112,7 @@ export default function CalendarPage() {
       filtered = filtered.filter((apt) => apt.doctor === doctorFilter);
     }
 
-    setFilteredAppointments(filtered);
+    return filtered;
   }, [statusFilter, doctorFilter, appointments]);
 
   if (loading) {
@@ -258,10 +242,10 @@ export default function CalendarPage() {
                       </div>
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-medium ${apt.status === "completed"
-                            ? "bg-primary/10 text-primary"
-                            : apt.status === "upcoming"
-                              ? "bg-green-500/10 text-green-700"
-                              : "bg-destructive/10 text-destructive"
+                          ? "bg-primary/10 text-primary"
+                          : apt.status === "upcoming"
+                            ? "bg-green-500/10 text-green-700"
+                            : "bg-destructive/10 text-destructive"
                           }`}
                       >
                         {apt.status.charAt(0).toUpperCase() +
@@ -328,10 +312,10 @@ export default function CalendarPage() {
                 <p className="text-sm text-muted-foreground">Status</p>
                 <span
                   className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${selectedAppointment.status === "completed"
-                      ? "bg-primary/10 text-primary"
-                      : selectedAppointment.status === "upcoming"
-                        ? "bg-green-500/10 text-green-700"
-                        : "bg-destructive/10 text-destructive"
+                    ? "bg-primary/10 text-primary"
+                    : selectedAppointment.status === "upcoming"
+                      ? "bg-green-500/10 text-green-700"
+                      : "bg-destructive/10 text-destructive"
                     }`}
                 >
                   {selectedAppointment.status.charAt(0).toUpperCase() +
@@ -345,3 +329,5 @@ export default function CalendarPage() {
     </div>
   );
 }
+
+

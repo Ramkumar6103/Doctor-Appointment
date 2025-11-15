@@ -3,13 +3,5 @@
     "x-nextjs-stale-time": "300",
     "x-nextjs-prerender": "1",
     "x-next-cache-tags": "_N_T_/layout,_N_T_/admin/layout,_N_T_/admin/reminders/layout,_N_T_/admin/reminders/page,_N_T_/admin/reminders"
-  },
-  "segmentPaths": [
-    "/_tree",
-    "/_full",
-    "/admin/reminders/__PAGE__",
-    "/admin/reminders",
-    "/admin",
-    "/_index"
-  ]
+  }
 }
