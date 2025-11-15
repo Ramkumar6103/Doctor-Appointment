@@ -1,8 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
-    optimizeCss: false,    // Disable LightningCSS
-  },
+    optimizeCss: false,   // disable LightningCSS
+    turbo: {
+      rules: {},          // disable Turbopack CSS rules
+    }
+  }
 };
 
 module.exports = nextConfig;

@@ -1,1 +1,3 @@
-[00:00:07.791] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:03.755] Server  WARN     ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:04.267] Server  LOG      ✓ Ready in 3.3s
+[00:00:07.562] Server  LOG      ○ Compiling /patient/[id] ...
