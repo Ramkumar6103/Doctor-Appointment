@@ -207,8 +207,23 @@ export default function CalendarPage() {
 
         {/* Calendar View */}
         <FullCalendarView
-          appointments={filteredAppointments}
-          onSelectAppointment={setSelectedAppointment}
+          appointments={filteredAppointments.map(apt => ({
+            date: apt.date,
+            patientName: apt.patientName,
+            doctor: apt.doctor,
+            status: apt.status
+          }))}
+          onSelectAppointment={(appointment) => {
+            // Find the full appointment detail from the original array
+            const fullAppointment = filteredAppointments.find(
+              apt => apt.patientName === appointment.patientName &&
+                apt.date === appointment.date &&
+                apt.doctor === appointment.doctor
+            );
+            if (fullAppointment) {
+              setSelectedAppointment(fullAppointment);
+            }
+          }}
         />
 
         {/* Appointments List */}
@@ -242,13 +257,12 @@ export default function CalendarPage() {
                         </p>
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-medium ${
-                          apt.status === "completed"
+                        className={`px-3 py-1 rounded-full text-xs font-medium ${apt.status === "completed"
                             ? "bg-primary/10 text-primary"
                             : apt.status === "upcoming"
-                            ? "bg-green-500/10 text-green-700"
-                            : "bg-destructive/10 text-destructive"
-                        }`}
+                              ? "bg-green-500/10 text-green-700"
+                              : "bg-destructive/10 text-destructive"
+                          }`}
                       >
                         {apt.status.charAt(0).toUpperCase() +
                           apt.status.slice(1)}
@@ -313,13 +327,12 @@ export default function CalendarPage() {
               <div>
                 <p className="text-sm text-muted-foreground">Status</p>
                 <span
-                  className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                    selectedAppointment.status === "completed"
+                  className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${selectedAppointment.status === "completed"
                       ? "bg-primary/10 text-primary"
                       : selectedAppointment.status === "upcoming"
-                      ? "bg-green-500/10 text-green-700"
-                      : "bg-destructive/10 text-destructive"
-                  }`}
+                        ? "bg-green-500/10 text-green-700"
+                        : "bg-destructive/10 text-destructive"
+                    }`}
                 >
                   {selectedAppointment.status.charAt(0).toUpperCase() +
                     selectedAppointment.status.slice(1)}

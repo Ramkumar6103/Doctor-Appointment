@@ -92,10 +92,10 @@ export async function GET(
 // PUT - Update appointment
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const appointmentId = parseInt(id);
     const body = await request.json();
 
@@ -164,10 +164,10 @@ export async function PUT(
 // DELETE - Cancel/Delete appointment
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const appointmentId = parseInt(id);
 
     if (isNaN(appointmentId)) {

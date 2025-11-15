@@ -27,7 +27,7 @@ Update the transporter configuration in `/app/api/send-reminders/route.ts`:
 
 ```javascript
 // For Outlook/Hotmail
-const transporter = nodemailer.createTransporter({
+const transporter = nodemailer.createTransport({
   service: 'hotmail',
   auth: {
     user: process.env.EMAIL_USER,
@@ -36,7 +36,7 @@ const transporter = nodemailer.createTransporter({
 });
 
 // For Custom SMTP
-const transporter = nodemailer.createTransporter({
+const transporter = nodemailer.createTransport({
   host: 'your-smtp-server.com',
   port: 587,
   secure: false,

@@ -6,7 +6,7 @@ import nodemailer from "nodemailer";
 
 // Create email transporter (using Gmail as example)
 const createTransporter = () => {
-  return nodemailer.createTransporter({
+  return nodemailer.createTransport({
     service: 'gmail',
     auth: {
       user: process.env.EMAIL_USER, // Your email
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     // Verify the request is from cron-job.org or has the correct API key
     const authHeader = request.headers.get('authorization');
     const expectedToken = process.env.CRON_SECRET_TOKEN;
-    
+
     if (!expectedToken || authHeader !== `Bearer ${expectedToken}`) {
       return NextResponse.json(
         { error: "Unauthorized" },
